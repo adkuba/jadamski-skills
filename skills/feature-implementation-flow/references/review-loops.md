@@ -27,9 +27,10 @@ commit. Do not send implementation commentary, prior reviewer messages, findings
 verdicts, fix summaries, Progress, loop logs or the implementation report.
 Exclude artifacts containing review history from supplied diffs as well.
 
-If the spec shares a file with the plan or review history, extract the approved
-requirements into a clean read-only packet in the task scratch directory. Give
-the reviewer that packet, not the combined document or a link back to it. Tell
+The feature document also holds the plan and the review history, so extract the
+approved requirements (its design part) into a clean read-only packet in the
+task scratch directory. Give the reviewer that packet, not the feature document
+or a link back to it. Tell
 it to avoid review-history artifacts in the shared checkout. Product code and
 regression tests remain available as evidence; this limits priming but does not
 guarantee freedom from bias.
@@ -40,7 +41,7 @@ Fill in the brackets without adding conclusions or earlier findings.
 
 ```text
 Review the implementation of <feature> on branch <branch> (diff against <base>).
-Approved requirements: <clean spec path or extracted requirements packet>.
+Approved requirements: <extracted requirements packet>.
 Repository instructions: <CLAUDE.md / AGENTS.md path>.
 
 Focus: <loop focus from the table in SKILL.md>. Inspect the full current feature

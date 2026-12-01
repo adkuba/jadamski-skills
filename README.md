@@ -128,7 +128,8 @@ A typical run:
    time, each with options and a recommendation.
 3. It presents the design in sections and waits for your explicit approval
    ("proceed to auto implementation").
-4. Unattended, it writes the spec and plan, implements in small commits, tests
+4. Unattended, it writes one feature document (spec and plan in one file),
+   implements in small commits, tests
    with real clients and runs up to four review/test/fix loops. Each loop gets a
    new reviewer without the implementation conversation or previous review
    findings; the primary agent reconciles findings afterward. It decides
@@ -136,6 +137,9 @@ A typical run:
    question.
 5. You get an HTML report: what changed, the decisions, a reading order for code
    review, step-by-step test instructions, the evidence, and what's left for you.
+   It is yours only: a private link or a file in the scratch folder, never
+   committed. The repository gains just the feature document and updates to the
+   docs it already has.
 
 If the session is reset or hits its time limit, start a new one with "resume
 the feature implementation flow for <branch>". The agent continues from the
@@ -197,6 +201,21 @@ codex plugin marketplace add "$PWD" && codex plugin list
 ```
 
 ## Changelog
+
+### 1.4.0 (2026-12-01)
+
+- **One feature document.** The spec and the plan live in one file,
+  `<feature>.md` in the repository's documentation folder (`docs/<feature>.md`
+  when there is none): the design first, then `## Implementation plan` with the
+  Progress section. Design section numbers stay stable so code comments can cite
+  them. Reviewers still get a clean extract of the design part.
+- **Lean docs.** A run commits only the feature document and updates to
+  documents that already exist. The HTML report goes to the scratch folder and a
+  private link, never into the repository, and Progress ticks it without a link.
+  Prompt files, check logs and run-specific harnesses stay out; live-check
+  results go into the loop log, and how to run and test the project into the
+  README. Committed documents never link to personal reports, private artifacts
+  or files outside the repository.
 
 ### 1.3.0 (2026-11-14)
 

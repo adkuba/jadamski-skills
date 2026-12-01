@@ -11,14 +11,14 @@ actual tool list disagrees with this table, trust the tool list.
 | Continue an implementation or testing subagent (not a reviewer in a later loop) | `SendMessage` to the agent | `followup_task` |
 | Isolated workspace for a parallel implementer | `Agent` with `isolation: "worktree"`, or `git worktree` | `git worktree`, or the Codex app's worktree mode |
 | Invoke this skill | `/feature-implementation-flow` (`/jadamski-skills:feature-implementation-flow` when installed as a plugin) | `$feature-implementation-flow` (`$jadamski-skills:feature-implementation-flow` when installed as a plugin or symlinked from the repo), or pick it from `/skills` |
-| Deliver the report | An `Artifact` tool, if present (claude.ai sessions): publish the HTML as a private artifact and link it. Otherwise write the file and give its path; a file-sending tool, if present, can attach it. | Write the file and give its path; the Codex app opens local HTML |
+| Deliver the report (written to the scratch folder, never the repository) | An `Artifact` tool, if present: publish the HTML as a private artifact and give the link in the final reply. Otherwise give the file's path; a file-sending tool, if present, can attach it. | Give the file's path; the Codex app opens local HTML |
 
 ## Claude Code
 
 - **Long runs and compaction.** Context is summarized when it fills up. The
   Progress section is what survives reliably, so keep it current. Before a manual
-  `/compact`, pass instructions that name the branch, the plan path and the
-  current loop.
+  `/compact`, pass instructions that name the branch, the feature document's path
+  and the current loop.
 - **Cloud and self-hosted runners** may reset an idle workspace to the default
   branch and may stop a session after a fixed time. Push the feature branch for
   safekeeping only if the user or the environment instructions allow it. Treat

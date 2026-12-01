@@ -1,10 +1,31 @@
-# Spec and plan
+# Feature document: spec and plan in one file
 
-Both documents are internal context for agents and maintainers. The user reads
-the HTML report, not these. Write them for a cold reader: an agent resuming
-after a reset must be able to continue from the files alone.
+One file per feature, `<feature>.md` in the repository's documentation folder,
+holds the design (spec) and the implementation plan. It is internal context for
+agents and maintainers; the user reads the HTML report, which stays outside the
+repository. Write it for a cold reader: an agent resuming after a reset must be
+able to continue from this file alone.
 
-## Spec contents
+Layout:
+
+```markdown
+# <Feature>
+
+<one line: approval date, ticket>
+
+## Goal
+## Decisions
+...the other design sections...
+## Production checklist
+
+## Implementation plan
+<the plan below, its headings one level down>
+```
+
+Keep the design's section names and numbers stable after approval: code
+comments and later documents may cite them ("spec §4").
+
+## Design part
 
 Use the repository's own headings if it has a convention. Otherwise:
 
@@ -27,24 +48,24 @@ Use the repository's own headings if it has a convention. Otherwise:
 8. **Production checklist**: configuration, secrets and builds the user must
    handle before release.
 
-## Plan contents
+## Plan part
 
 ```markdown
-# <Feature> implementation plan
+## Implementation plan
 
-Spec: <path>. Branch: <branch>. Started: <date time, timezone>.
+Branch: <branch>. Started: <date time, timezone>.
 
-## Task 1: <name>
+### Task 1: <name>
 Files: <paths>
 Steps: <short list>
 Verify: <command and expected result>
 
-## Task 2: ...
+### Task 2: ...
 
-## Progress
+### Progress
 Next: Task 4, wire the token endpoint into the controller (updated 2026-11-05 22:10 CET)
 
-- [x] Spec and plan (a1b2c3d)
+- [x] Feature document (a1b2c3d)
 - [x] Task 1: configuration (e4f5a6b)
 - [x] Task 2: client IDs and token helpers (0c1d2e3)
 - [x] Task 3: grant store (4f5a6b7)
@@ -55,21 +76,21 @@ Next: Task 4, wire the token endpoint into the controller (updated 2026-11-05 22
 - [ ] Loop 2: correct answers
 - [ ] Loop 3: behavioral
 - [ ] Loop 4: final gate
-- [ ] Report
+- [ ] Report (for the user, not committed)
 
-### Decisions made in the auto phase
+#### Decisions made in the auto phase
 - A1: Capped active grants per user at 20 (`app.mcp.max-grants`) so one user
   can't exhaust memory. Change the config value to adjust.
 
-### Questions for the user
+#### Questions for the user
 - (none)
 
-### Loop log
+#### Loop log
 | Loop | Focus | Reviewer / fresh context | Reviewed base..head | Critical | Important | Minor | Fix commits | Notes |
 |------|-------|--------------------------|---------------------|----------|-----------|-------|-------------|-------|
 | 1 | Broad review | <agent-id> / yes | <base-sha>..<head-sha> | 0 | 2 | 11 | 9a8b7c6 | real client rejected `title: null` in tool list |
 
-### Deviations from the spec
+#### Deviations from the spec
 - None yet.
 ```
 
@@ -81,5 +102,7 @@ Rules:
   `- [~] Loop 3: not needed (loop 2 found no critical or important issues)`.
 - Record times with a timezone, so a later reader can reconstruct the timeline.
 - Progress and loop logs are for the primary agent and resumption, not reviewer
-  inputs. If the spec and plan share a file, extract clean approved requirements
-  for reviewers as described in [review-loops.md](review-loops.md).
+  inputs. Reviewers get a clean extract of the design part, as described in
+  [review-loops.md](review-loops.md).
+- Live-check results go into the loop log, kept short: what ran, against what,
+  and the outcome. No separate check log.

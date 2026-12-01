@@ -35,9 +35,9 @@ or re-ask for approval.
 3. Keep the loop count, findings and decisions already recorded.
 
 If the branch exists nowhere (it was never pushed and the workspace was wiped),
-say so plainly. Then rebuild from the spec and plan files if they survived, or
-from the conversation summary if they didn't, starting at the first task. Note
-the loss in the report.
+say so plainly. Then rebuild from the feature document if it survived, or from
+the conversation summary if it didn't, starting at the first task. Note the loss
+in the report.
 
 ## Phase 0: Quick scope evaluation
 
@@ -150,26 +150,33 @@ behavior after approval need renewed agreement (see "Decide, record, continue").
 - **Keep the user's constraints.** Constraints set while shaping ("only necessary
   tests", "don't upgrade the framework", "read-only") bind every later step.
 
-### Step 1: Branch, spec and plan
+### Step 1: Branch and feature document
 
 1. **Branch.** Reuse the branch for this task if it exists. Otherwise use the
    repository's naming rule, or a branch the user or harness designated, falling
    back to `feature/<ticket>-<slug>`. Preserve unrelated working changes. Use
    corresponding branches when several repositories are involved.
-2. **Spec.** Follow the repository's convention for design documents (for
-   example `docs/superpowers/specs/YYYY-MM-DD-<topic>.md`, or numbered
-   `docs/NNN-<feature>.md`). If there is none, create `docs/NNN-<feature>.md`
-   with the next free number. Contents are listed in
+2. **Feature document.** One file holds the spec and the plan: `<feature>.md` in
+   the folder where the repository keeps its documentation (`docs/<feature>.md`
+   when there is none), named after the feature, for example
+   `docs/leverage-per-order.md`. The design comes first, then
+   `## Implementation plan`. Layout and contents are in
    [references/spec-and-plan.md](references/spec-and-plan.md). Don't ask the user
    to review it: anything new was already flagged at approval.
-3. **Plan.** Break the work into tasks small enough to commit one by one (about
-   5–30 minutes each), each naming its files, steps and verification. End the
-   plan with the **Progress** section from
-   [references/spec-and-plan.md](references/spec-and-plan.md): a checkbox per
-   task, per loop and for the report, plus a `Next:` line. It is the resume
-   point after any interruption, so keep it current. The plan can share a file
-   with the spec if that is the convention.
-4. Commit the spec and plan before writing product code.
+3. **Plan part.** Break the work into tasks small enough to commit one by one
+   (about 5–30 minutes each), each naming its files, steps and verification. End
+   it with the **Progress** section: a checkbox per task, per loop and for the
+   report, plus a `Next:` line. It is the resume point after any interruption,
+   so keep it current.
+4. Commit the feature document before writing product code.
+
+**The documentation the run commits** is the feature document plus updates to
+documents the repository already has (README, API contract, existing design
+docs). Results of live checks go into the loop log; how to run and test the
+project goes into the README or its existing developer docs. The report, prompt
+files, check logs and scratch scripts stay in the scratch folder. Committed
+documents link only to material the team can open: no personal reports, private
+artifacts or files outside the repository.
 
 ### Step 2: Implement
 
@@ -192,7 +199,9 @@ behavior after approval need renewed agreement (see "Decide, record, continue").
   synthetic dependencies only where real calls would mutate data or need access
   you don't have, and keep track of what that fixture leaves unproven.
 - When a test harness is worth keeping (an end-to-end script, a fixture
-  launcher), commit it to the repository's tooling so the user can rerun it.
+  launcher), commit it to the repository's tooling so the user can rerun it. A
+  harness tied to this run (fixed test accounts, trades on a shared environment)
+  stays in the scratch folder.
 
 ### Step 3: Review, test and fix (up to four loops)
 
@@ -239,10 +248,10 @@ an independent review.
 ### Step 4: Report for the human
 
 Write a self-contained HTML report from
-[assets/implementation-report.html](assets/implementation-report.html). Use the
-same number or slug as the spec where practical, for example
-`reports/NNN-<feature>.html`. It must let the user do three things without
-reading the transcript.
+[assets/implementation-report.html](assets/implementation-report.html) to the
+scratch folder, named after the feature (`<feature>-report.html`). The report is
+for the user only: it is never committed and no committed document links to it.
+It must let the user do three things without reading the transcript.
 
 - **Understand the result:** outcome and delivery state, what changed and where
   the user sees it, how it works (only the choices that matter), and the
@@ -264,8 +273,8 @@ Then add the evidence and what's left:
 Put commands, file lists and screenshots behind expandable sections. Escape
 inserted text, remove unused sections and all placeholders, and include no
 credentials. Check the layout before delivering. Publish or open it as described
-in [references/harness-notes.md](references/harness-notes.md), and link it from
-the plan.
+in [references/harness-notes.md](references/harness-notes.md), and tick the
+report in Progress without a link or path.
 
 **Final reply:** the report link and 3–5 lines (outcome, the first thing to try,
 open issues). Don't paste the report or offer another implementation round.
@@ -284,3 +293,4 @@ open issues). Don't paste the report or offer another implementation round.
 | "I'll tell the reviewer it looks correct" | Give it the spec and the diff, and let it reach its own conclusion. |
 | "I'll reuse the reviewer or send last loop's findings" | Spawn a new reviewer with clean requirements and the full current diff; reconcile findings yourself afterward. |
 | "This choice is small enough to skip recording" | Record it: the user reviews decisions, not diffs. |
+| "I'll keep the report or a check log in the docs folder" | The report goes to the scratch folder and a private link; check results go into the loop log. |
